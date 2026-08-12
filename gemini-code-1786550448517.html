@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài Tập Tiếng Anh: The Very Busy Spider 🕷️</title>
+    <style>
+        body {
+            font-family: 'Comic Sans MS', 'Arial', sans-serif;
+            background-color: #f0f8ff;
+            color: #333;
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+        .container {
+            background-color: #ffffff;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            border: 4px solid #ffb6c1;
+        }
+        h1 {
+            color: #ff4500;
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #6a5acd;
+            font-size: 18px;
+            margin-bottom: 25px;
+            font-weight: bold;
+        }
+        .question-box {
+            background-color: #fff8dc;
+            border-radius: 15px;
+            padding: 18px;
+            margin-bottom: 20px;
+            border: 2px dashed #ffa500;
+        }
+        .question-title {
+            font-size: 20px;
+            color: #2e8b57;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+        .option-label {
+            display: block;
+            background-color: #ffffff;
+            padding: 10px 15px;
+            margin: 8px 0;
+            border-radius: 10px;
+            border: 2px solid #e0e0e0;
+            cursor: pointer;
+            font-size: 18px;
+            transition: 0.2s;
+        }
+        .option-label:hover {
+            background-color: #e6f7ff;
+            border-color: #1890ff;
+        }
+        input[type="radio"] {
+            transform: scale(1.3);
+            margin-right: 10px;
+        }
+        button {
+            display: block;
+            width: 100%;
+            background-color: #ff69b4;
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 22px;
+            font-weight: bold;
+            border-radius: 15px;
+            cursor: pointer;
+            box-shadow: 0 5px #c71585;
+            transition: 0.1s;
+            margin-top: 20px;
+        }
+        button:active {
+            box-shadow: 0 2px #c71585;
+            transform: translateY(3px);
+        }
+        #result-modal {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            display: none;
+        }
+        .correct-res {
+            background-color: #d4edda;
+            color: #155724;
+            border: 2px solid #c3e6cb;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🕷️ THE VERY BUSY SPIDER 🕷️</h1>
+    <div class="subtitle">Bài Tập Tiếng Anh Dành Cho Lớp 2 ⭐</div>
+
+    <form id="quizForm">
+        <!-- Câu 1 -->
+        <div class="question-box">
+            <div class="question-title">Bài 1: Con vật nào kêu "Neigh, neigh"? 🐴</div>
+            <label class="option-label">
+                <input type="radio" name="q1" value="A"> A. Dog 🐶
+            </label>
+            <label class="option-label">
+                <input type="radio" name="q1" value="B"> B. Horse 🐴
+            </label>
+            <label class="option-label">
+                <input type="radio" name="q1" value="C"> C. Duck 🦆
+            </label>
+        </div>
+
+        <!-- Câu 2 -->
+        <div class="question-box">
+            <div class="question-title">Bài 2: Con Vịt (Duck) kêu thế nào nhỉ? 🦆</div>
+            <label class="option-label">
+                <input type="radio" name="q2" value="A"> A. Quack, quack!
+            </label>
+            <label class="option-label">
+                <input type="radio" name="q2" value="B"> B. Woof, woof!
+            </label>
+            <label class="option-label">
+                <input type="radio" name="q2" value="C"> C. Oink, oink!
+            </label>
+        </div>
+
+        <!-- Câu 3 -->
+        <div class="question-box">
+            <div class="question-title">Bài 3: Bạn Nhện đang rất bận rộn. Chọn từ đúng:</div>
+            <div style="font-size: 18px; margin-bottom: 10px;">"The spider was very ________."</div>
+            <label class="option-label">
+                <input type="radio" name="q3" value="A"> A. happy
+            </label>
+            <label class="option-label">
+                <input type="radio" name="q3" value="B"> B. busy
+            </label>
+        </div>
+
+        <!-- Câu 4 -->
+        <div class="question-box">
+            <div class="question-title">Bài 4: Bạn Nhện đang chăng cái gì đấy? 🕸️</div>
+            <div style="font-size: 18px; margin-bottom: 10px;">"She was spinning a ________."</div>
+            <label class="option-label">
+                <input type="radio" name="q4" value="A"> A. web (màng nhện) 🕸️
+            </label>
+            <label class="option-label">
+                <input type="radio" name="q4" value="B"> B. ball (quả bóng) ⚽
+            </label>
+        </div>
+
+        <button type="button" onclick="checkAnswers()">NỘP BÀI XEM ĐIỂM 🌟</button>
+    </form>
+
+    <div id="result-modal" class="correct-res"></div>
+</div>
+
+<script>
+    function checkAnswers() {
+        let score = 0;
+        const total = 4;
+
+        // Đáp án đúng
+        const answers = {
+            q1: "B",
+            q2: "A",
+            q3: "B",
+            q4: "A"
+        };
+
+        const form = document.getElementById('quizForm');
+        
+        for (let key in answers) {
+            const selected = form[key].value;
+            if (selected === answers[key]) {
+                score++;
+            }
+        }
+
+        const resultDiv = document.getElementById('result-modal');
+        resultDiv.style.display = "block";
+
+        if (score === total) {
+            resultDiv.innerHTML = "🎉 XUẤT SẮC! Con đạt " + score + "/" + total + " điểm! 🎉<br>⭐ Con là Siêu Đặc Nhiệm Tiếng Anh! ⭐";
+        } else if (score >= 2) {
+            resultDiv.innerHTML = "👏 CỐ GẮNG LẮM! Con đạt " + score + "/" + total + " điểm!<br>Thử lại để đạt điểm 10 tuyệt đối nhé!";
+        } else {
+            resultDiv.innerHTML = "💪 Con đạt " + score + "/" + total + " điểm.<br>Hãy đọc lại truyện và thử lại lần nữa nhé!";
+        }
+        
+        resultDiv.scrollIntoView({ behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
